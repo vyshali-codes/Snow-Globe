@@ -31,6 +31,57 @@ const STICKER_IMAGES: Partial<Record<DecorationType, { src: string; alt: string 
     src: '/assets/stickers/gift_bow.png',
     alt: 'Wrapped gift with cream bow',
   },
+  // Cozy Winter
+  'sticker-penguin': {
+    src: '/assets/stickers/penguin.png',
+    alt: 'Baby penguin in knit beanie and scarf',
+  },
+  'sticker-mitten': {
+    src: '/assets/stickers/mitten.png',
+    alt: 'Knitted red winter mitten with snowflake',
+  },
+  'sticker-cabin': {
+    src: '/assets/stickers/cabin.png',
+    alt: 'Cozy snowy log cabin with glowing windows',
+  },
+  'sticker-pine-sprig': {
+    src: '/assets/stickers/pine_sprig.png',
+    alt: 'Pine sprig with berries, pinecone, and ribbon',
+  },
+  // Sweet & Love
+  'sticker-love-letter': {
+    src: '/assets/stickers/love_letter.png',
+    alt: 'Vintage envelope sealed with a heart wax seal',
+  },
+  'sticker-heart-cookie': {
+    src: '/assets/stickers/heart_cookie.png',
+    alt: 'Heart-shaped iced sugar cookie with sprinkles',
+  },
+  'sticker-rose-bouquet': {
+    src: '/assets/stickers/rose_bouquet.png',
+    alt: 'Mini bouquet of blush and cream roses',
+  },
+  'sticker-cherries': {
+    src: '/assets/stickers/cherries.png',
+    alt: 'Sweet burgundy cherries tied with cream bow',
+  },
+  // Starry Night
+  'sticker-crescent-moon': {
+    src: '/assets/stickers/crescent_moon.png',
+    alt: 'Sleepy crescent moon wearing a knit nightcap',
+  },
+  'sticker-lantern': {
+    src: '/assets/stickers/lantern.png',
+    alt: 'Glowing vintage brass lantern with holly',
+  },
+  'sticker-shooting-star': {
+    src: '/assets/stickers/shooting_star.png',
+    alt: 'Sparkling golden shooting star with swirl trail',
+  },
+  'sticker-crystal-flake': {
+    src: '/assets/stickers/crystal_flake.png',
+    alt: 'Ornate frosted crystal snowflake',
+  },
 };
 
 /**
