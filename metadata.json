@@ -1,0 +1,6 @@
+{
+  "name": "Interactive Snow Globe",
+  "description": "A customizable vintage snow globe greeting card with wipe-to-reveal frost, photo switching, falling snow, and shake physics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "SharedCard": {
+      "title": "Shared Snow Globe Card",
+      "description": "An immutable shareable snow globe greeting card accessed by its unguessable document ID.",
+      "type": "object",
+      "properties": {
+        "toText": {
+          "type": "string",
+          "description": "Recipient line shown at top-left of card.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "fromText": {
+          "type": "string",
+          "description": "Sender signature shown at bottom-right of card.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "message": {
+          "type": "string",
+          "description": "Heartfelt note shown below the revealed snow globe.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "wipePrompt": {
+          "type": "string",
+          "description": "Prompt text displayed on the frosted cover.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "photo1": {
+          "type": "string",
+          "description": "Compressed square data URL for the front photo.",
+          "minLength": 32,
+          "maxLength": 260000,
+          "pattern": "^data:image/(jpeg|png|webp);base64,"
+        },
+        "photo2": {
+          "type": "string",
+          "description": "Compressed square data URL for the back photo.",
+          "minLength": 32,
+          "maxLength": 260000,
+          "pattern": "^data:image/(jpeg|png|webp);base64,"
+        },
+        "photoFilter": {
+          "type": "string",
+          "enum": ["color", "sepia", "bw"],
+          "description": "Photo appearance filter."
+        },
+        "themeId": {
+          "type": "string",
+          "enum": ["burgundy", "pine", "midnight", "plum"],
+          "description": "Base card color theme."
+        },
+        "customColors": {
+          "type": "object",
+          "description": "Optional custom hex color overrides."
+        },
+        "snowDensity": {
+          "type": "number",
+          "description": "Falling snow density multiplier between 0.4 and 1.8."
+        },
+        "decorations": {
+          "type": "array",
+          "description": "Bounded list of placed stamps and stickers around card borders."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "toText",
+        "fromText",
+        "message",
+        "wipePrompt",
+        "photo1",
+        "photo2",
+        "photoFilter",
+        "themeId",
+        "customColors",
+        "snowDensity",
+        "decorations",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/SharedCard" },
+      "description": "Write-once shareable snow globe cards retrieved by unguessable ID."
+    }
+  }
+}

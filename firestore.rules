@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable validation primitives
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 12
+        && id.size() <= 64
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidHexOrAbsent(mapData, key) {
+      return !(key in mapData)
+        || (mapData[key] is string && mapData[key].size() == 7 && mapData[key].matches('^#[0-9a-fA-F]{6}$'));
+    }
+
+    function isValidCustomColors(colors) {
+      return colors is map
+        && colors.keys().hasOnly(['cardBg', 'globeInnerBg', 'pedestalBg', 'inkColor', 'frostColor'])
+        && isValidHexOrAbsent(colors, 'cardBg')
+        && isValidHexOrAbsent(colors, 'globeInnerBg')
+        && isValidHexOrAbsent(colors, 'pedestalBg')
+        && isValidHexOrAbsent(colors, 'inkColor')
+        && isValidHexOrAbsent(colors, 'frostColor');
+    }
+
+    function isValidDecorationItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'type', 'x', 'y', 'rotation', 'scale'])
+        && item.keys().hasOnly(['id', 'type', 'x', 'y', 'rotation', 'scale'])
+        && item.id is string && item.id.size() >= 1 && item.id.size() <= 64
+        && item.type is string && item.type.size() >= 1 && item.type.size() <= 40
+        && item.x is number && item.x >= 0 && item.x <= 100
+        && item.y is number && item.y >= 0 && item.y <= 100
+        && item.rotation is number && item.rotation >= -360 && item.rotation <= 360
+        && item.scale is number && item.scale >= 0.4 && item.scale <= 2.0;
+    }
+
+    function isValidDecorations(listData) {
+      return listData is list
+        && listData.size() <= 24
+        && (listData.size() == 0 || isValidDecorationItem(listData[0]));
+    }
+
+    function isValidSharedCard(data) {
+      return data.keys().hasAll([
+          'toText', 'fromText', 'message', 'wipePrompt',
+          'photo1', 'photo2', 'photoFilter', 'themeId',
+          'customColors', 'snowDensity', 'decorations', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'toText', 'fromText', 'message', 'wipePrompt',
+          'photo1', 'photo2', 'photoFilter', 'themeId',
+          'customColors', 'snowDensity', 'decorations', 'createdAt'
+        ])
+        && data.toText is string && data.toText.size() >= 1 && data.toText.size() <= 40
+        && data.fromText is string && data.fromText.size() >= 1 && data.fromText.size() <= 40
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 240
+        && data.wipePrompt is string && data.wipePrompt.size() >= 1 && data.wipePrompt.size() <= 40
+        && data.photo1 is string && data.photo1.size() >= 32 && data.photo1.size() <= 260000
+        && data.photo1.matches('^data:image/(jpeg|png|webp);base64,.*$')
+        && data.photo2 is string && data.photo2.size() >= 32 && data.photo2.size() <= 260000
+        && data.photo2.matches('^data:image/(jpeg|png|webp);base64,.*$')
+        && data.photoFilter is string && data.photoFilter in ['color', 'sepia', 'bw']
+        && data.themeId is string && data.themeId in ['burgundy', 'pine', 'midnight', 'plum']
+        && isValidCustomColors(data.customColors)
+        && data.snowDensity is number && data.snowDensity >= 0.4 && data.snowDensity <= 1.8
+        && isValidDecorations(data.decorations)
+        && data.createdAt == request.time;
+    }
+
+    // Write-once shareable cards retrieved solely by unguessable cardId
+    match /cards/{cardId} {
+      allow get: if isValidId(cardId);
+      allow list: if false;
+      allow create: if isValidId(cardId) && isValidSharedCard(incoming());
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
